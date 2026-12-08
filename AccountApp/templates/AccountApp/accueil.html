@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Gestion des rendez-vous</h1>
+<ul>
+  <li><a href="{% url 'list_medecin' %}">Liste des médecins (ListView)</a> — <a href="{% url 'list_medecin_fbv' %}">version fonction</a></li>
+  <li><a href="{% url 'list_patient' %}">Liste des patients</a></li>
+  <li><a href="{% url 'list_rdv' %}">Tous les rendez-vous</a></li>
+  <li>Rendez-vous par statut :
+    <a href="{% url 'rdv_par_statut' 'en-attente' %}">En attente</a> ·
+    <a href="{% url 'rdv_par_statut' 'confirme' %}">Confirmés</a> ·
+    <a href="{% url 'rdv_par_statut' 'annule' %}">Annulés</a></li>
+  <li><a href="{% url 'bonjour' '3A11' %}">Bonjour 3A11</a></li>
+</ul>
+{% endblock %}

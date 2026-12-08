@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Dr. {{ doctor.last_name }}{% endblock %}
+{% block content %}
+<h1>Dr. {{ doctor.first_name }} {{ doctor.last_name }}</h1>
+<div class="card">
+  <p><b>Username :</b> {{ doctor.username }}</p>
+  <p><b>E-mail :</b> {{ doctor.email|default:"—" }}</p>
+  <p><b>N° d'inscription :</b> {{ doctor.license_number }}</p>
+  <p><b>Téléphone :</b> {{ doctor.phone }}</p>
+  <p><b>Spécialités :</b>
+    {% for s in doctor.specialties.all %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% empty %}aucune{% endfor %}</p>
+</div>
+<h2>Rendez-vous</h2>
+<table>
+  <tr><th>Date</th><th>Patient</th><th>CIN</th><th>Durée</th><th>Statut</th></tr>
+  {% for rdv in appointments %}
+  <tr>
+    <td>{{ rdv.appointment_date|date:"d/m/Y H:i" }}</td>
+    <td>{{ rdv.patient.first_name }} {{ rdv.patient.last_name }}</td>
+    <td>{{ rdv.patient.national_id }}</td>
+    <td>{{ rdv.duration_minutes }} min</td>
+    <td>{{ rdv.get_status_display }}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="5">Aucun rendez-vous.</td></tr>
+  {% endfor %}
+</table>
+<p><a href="{% url 'list_medecin' %}">← Retour à la liste</a></p>
+{% endblock %}

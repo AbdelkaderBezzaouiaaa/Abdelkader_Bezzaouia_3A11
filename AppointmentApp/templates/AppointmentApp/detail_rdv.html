@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Détail du rendez-vous{% endblock %}
+{% block content %}
+<h1>Détail du rendez-vous</h1>
+{% include 'AppointmentApp/_rdv_infos.html' %}
+<p><a href="{% url 'mes_rdv' patient.id %}">← Retour à mes rendez-vous</a></p>
+{% endblock %}

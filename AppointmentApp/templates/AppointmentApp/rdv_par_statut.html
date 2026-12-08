@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Rendez-vous — {{ status_label }}{% endblock %}
+{% block content %}
+<h1>Rendez-vous : {{ status_label }}</h1>
+<p>
+  <a href="{% url 'rdv_par_statut' 'en-attente' %}">En attente</a> ·
+  <a href="{% url 'rdv_par_statut' 'confirme' %}">Confirmés</a> ·
+  <a href="{% url 'rdv_par_statut' 'annule' %}">Annulés</a>
+</p>
+{% include 'AppointmentApp/_rdv_table.html' %}
+{% endblock %}

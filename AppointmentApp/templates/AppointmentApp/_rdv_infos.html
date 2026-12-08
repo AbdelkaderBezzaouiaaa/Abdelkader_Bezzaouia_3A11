@@ -1,0 +1,15 @@
+<div class="card">
+  <p><b>Date :</b> {{ rdv.appointment_date|date:"d/m/Y H:i" }}</p>
+  <p><b>Médecin :</b> Dr. {{ rdv.doctor.first_name }} {{ rdv.doctor.last_name }}</p>
+  <p><b>Patient :</b> {{ rdv.patient.first_name }} {{ rdv.patient.last_name }}</p>
+  <p><b>Durée :</b> {{ rdv.duration_minutes }} min</p>
+  <p><b>Statut :</b> {{ rdv.get_status_display }}</p>
+  <p><b>Motif :</b> {{ rdv.reason|linebreaksbr }}</p>
+  <p><b>Ordonnance :</b>
+    {% if rdv.prescription %}
+      <a href="{{ rdv.prescription.url }}" target="_blank">Télécharger l'ordonnance</a>
+    {% else %}
+      Aucune ordonnance
+    {% endif %}
+  </p>
+</div>

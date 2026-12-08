@@ -1,0 +1,15 @@
+<table>
+  <tr><th>Date</th><th>Médecin</th><th>Patient</th><th>Durée</th><th>Statut</th><th></th></tr>
+  {% for rdv in rdvs %}
+  <tr>
+    <td>{{ rdv.appointment_date|date:"d/m/Y H:i" }}</td>
+    <td>Dr. {{ rdv.doctor.first_name }} {{ rdv.doctor.last_name }}</td>
+    <td>{{ rdv.patient.first_name }} {{ rdv.patient.last_name }}</td>
+    <td>{{ rdv.duration_minutes }} min</td>
+    <td>{{ rdv.get_status_display }}</td>
+    <td><a href="{{ rdv.get_absolute_url }}">Détails</a></td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="6">Aucun rendez-vous.</td></tr>
+  {% endfor %}
+</table>

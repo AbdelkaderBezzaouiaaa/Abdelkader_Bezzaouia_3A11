@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Patients{% endblock %}
+{% block content %}
+<h1>Liste des patients</h1>
+<table>
+  <tr><th>Nom</th><th>CIN</th><th>Téléphone</th><th>Date de naissance</th><th></th></tr>
+  {% for patient in patients %}
+  <tr>
+    <td>{{ patient.first_name }} {{ patient.last_name }}</td>
+    <td>{{ patient.national_id }}</td>
+    <td>{{ patient.phone }}</td>
+    <td>{{ patient.birth_date|date:"d/m/Y" }}</td>
+    <td class="actions">
+      <a class="btn" href="{% url 'mes_rdv' patient.id %}">Mes rendez-vous</a>
+      <a class="btn btn-light" href="{% url 'prendre_rdv' patient.id %}">Prendre RDV</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="5">Aucun patient enregistré.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

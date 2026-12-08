@@ -9,6 +9,8 @@ admin.site.index_title = 'Tableau de bord'
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', include('AccountApp.urls')),
+    path('rdv/', include('AppointmentApp.urls')),
     path('catalog/', include('catalog.urls')),
 ]
 
